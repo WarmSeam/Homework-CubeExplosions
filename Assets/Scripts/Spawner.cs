@@ -1,41 +1,21 @@
-using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-[RequireComponent(typeof(Coloriser))]
-
 public class Spawner : MonoBehaviour
 {
-    [SerializeField] private Cube _cube;
-    [SerializeField] private Vector2Int _countCubes = new Vector2Int(2, 6);
-    [SerializeField] private float _reductionParameter = 0.5f;
-
-    private Coloriser _coloriser;
-
-    private void Awake()
+    public List<Rigidbody> Spawn(Cube prefab, int count, Vector3 position, Vector3 scale)
     {
-        _coloriser = GetComponent<Coloriser>();
-    }
-
-    public List<Rigidbody> Spawn()
-    {
-        List<Rigidbody> newCubes = new List<Rigidbody>();
-
-        int count = Random.Range(_countCubes.x, _countCubes.y);
+        List<Rigidbody> cubes = new List<Rigidbody>();
 
         for (int i = 0; i < count; i++)
         {
-            Cube cube = Instantiate(_cube, transform.position, Quaternion.identity);
+            Cube cube = Instantiate(prefab, position, Quaternion.identity);
+            cube.transform.localScale = scale;
 
-            cube.transform.localScale *= _reductionParameter;
-
-            if (cube.TryGetComponent(out Renderer renderer))
-                renderer.material.color = _coloriser.ApplyRandomColor();
-
-            if (cube.TryGetComponent(out Rigidbody rigidbody))
-                newCubes.Add(rigidbody);
+            if (cube.TryGetComponent(out Rigidbody rb))
+                cubes.Add(rb);
         }
 
-        return newCubes;
+        return cubes;
     }
 }

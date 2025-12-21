@@ -1,54 +1,65 @@
-using System.Collections;
 using System.Collections.Generic;
-using Unity.VisualScripting;
 using UnityEngine;
 
-[RequireComponent(typeof(Exploder), typeof(Spawner))]
+[RequireComponent(typeof(Scatter), typeof(Spawner), typeof(ClickDetector))]
 
 public class ExplosionController : MonoBehaviour
 {
+    [SerializeField] private Cube _cubePrefab;
+    [SerializeField] private int _chanceReduser = 2;
     [SerializeField, Range(0, 100)] private int _splitChance = 100;
-    [SerializeField]private int _chanceReduser = 2;
 
-    
-    private Exploder _exploder;
+    [SerializeField] private Vector2Int _countCubes = new Vector2Int(2, 6);
+
+    [SerializeField] private float _reductionParameter = 0.5f;
+
+    private Scatter _scatter;
     private Spawner _spawner;
+    private ClickDetector _clickDetector;
 
     private int _maxChance = 100;
 
     private void Awake()
     {
-        _exploder = GetComponent<Exploder>();
+        _scatter = GetComponent<Scatter>();
         _spawner = GetComponent<Spawner>();
+        _clickDetector = GetComponent<ClickDetector>();
+
+        if(_countCubes.y < _countCubes.x)
+            _countCubes.y = _countCubes.x;
     }
 
-    private void Update()
+    private void OnEnable()
     {
-        if (Input.GetMouseButtonDown(0))
-            TrySplit();
+        _clickDetector.OnObjectClicked += HandleClick;
     }
 
-    private bool IsClickedOnCube()
+    private void OnDisable()
     {
-        Ray ray = Camera.main.ScreenPointToRay(Input.mousePosition);
-
-        if (Physics.Raycast(ray, out RaycastHit hit) && hit.collider.gameObject == gameObject)
-            return true;
-        else
-            return false;
+        _clickDetector.OnObjectClicked -= HandleClick;
     }
 
-    private void TrySplit()
+    private void HandleClick(GameObject clickedObject)
     {
-        if (IsClickedOnCube())
+        if (clickedObject == this.gameObject)
+            SplitCube();
+    }
+
+    private void SplitCube()
+    {
+        if (Random.Range(0, _maxChance) < _splitChance)
         {
-            if (Random.Range(0, _maxChance) < _splitChance)
-            {
-                _splitChance /= _chanceReduser;
-                _exploder.Explode(_spawner.Spawn(), transform.position);
-            }
+            _splitChance /= _chanceReduser;
 
-            Destroy(gameObject);
+            int count = Random.Range(_countCubes.x, _countCubes.y);
+            Vector3 newScale = transform.localScale * _reductionParameter;
+
+            List<Rigidbody> cubes = _spawner.Spawn(_cubePrefab, count, transform.position, newScale);
+
+            _scatter.Scatt(cubes, transform.position);
         }
+
+        Destroy(gameObject);
     }
 }
+

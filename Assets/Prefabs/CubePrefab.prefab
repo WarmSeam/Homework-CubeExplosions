@@ -11,14 +11,13 @@ GameObject:
   - component: {fileID: 6605396226741556905}
   - component: {fileID: 7379482416091540142}
   - component: {fileID: 5075085303759291083}
-  - component: {fileID: 8117528867885985823}
-  - component: {fileID: 293185872335889964}
   - component: {fileID: 1718255599519527153}
   - component: {fileID: 4206733934194646111}
   - component: {fileID: 4615701548933778578}
-  - component: {fileID: 4443776970028475986}
+  - component: {fileID: 293185872335889964}
   - component: {fileID: 2091738611557718401}
-  - component: {fileID: 3327122810005199472}
+  - component: {fileID: 8126911191419042466}
+  - component: {fileID: 7532085137435808007}
   m_Layer: 0
   m_Name: CubePrefab
   m_TagString: Untagged
@@ -91,41 +90,6 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!65 &8117528867885985823
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4002509507816686711}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 1, y: 1, z: 1}
-  m_Center: {x: 0, y: 0, z: 0}
---- !u!114 &293185872335889964
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4002509507816686711}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 92d2f004710832c47a8ff085a78d833c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _force: 500
-  _radius: 30
 --- !u!54 &1718255599519527153
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -186,7 +150,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 731034e7a19b81d43a2c3211dbd6bd06, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
---- !u!114 &4443776970028475986
+--- !u!114 &293185872335889964
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -195,9 +159,11 @@ MonoBehaviour:
   m_GameObject: {fileID: 4002509507816686711}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 28e1d36b612c2fe4086cbe5d87eb50da, type: 3}
+  m_Script: {fileID: 11500000, guid: 92d2f004710832c47a8ff085a78d833c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _force: 500
+  _radius: 30
 --- !u!114 &2091738611557718401
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -210,10 +176,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6aeb3024212498446a71873e86eb07f6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _cube: {fileID: 4615701548933778578}
-  _countCubes: {x: 2, y: 6}
-  _reductionParameter: 0.5
---- !u!114 &3327122810005199472
+--- !u!114 &8126911191419042466
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -225,5 +188,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ccbed58ae738b25498716968bf5fe451, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _splitChance: 100
+  _cubePrefab: {fileID: 4615701548933778578}
   _chanceReduser: 2
+  _splitChance: 100
+  _countCubes: {x: 2, y: 6}
+  _reductionParameter: 0.5
+--- !u!114 &7532085137435808007
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4002509507816686711}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2b05791c346dd754b88e2c6438f395d3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
