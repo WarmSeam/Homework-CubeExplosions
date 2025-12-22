@@ -18,6 +18,7 @@ GameObject:
   - component: {fileID: 2091738611557718401}
   - component: {fileID: 8126911191419042466}
   - component: {fileID: 7532085137435808007}
+  - component: {fileID: 242204166215676654}
   m_Layer: 0
   m_Name: CubePrefab
   m_TagString: Untagged
@@ -162,8 +163,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 92d2f004710832c47a8ff085a78d833c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _force: 500
-  _radius: 30
+  _force: 100
+  _radius: 100
 --- !u!114 &2091738611557718401
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -188,11 +189,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ccbed58ae738b25498716968bf5fe451, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _cubePrefab: {fileID: 4615701548933778578}
-  _chanceReduser: 2
-  _splitChance: 100
-  _countCubes: {x: 2, y: 6}
-  _reductionParameter: 0.5
 --- !u!114 &7532085137435808007
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -205,3 +201,21 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2b05791c346dd754b88e2c6438f395d3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!114 &242204166215676654
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4002509507816686711}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b7c6bfc13db27af489e7fbb2c7fc9658, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _cubePrefab: {fileID: 4615701548933778578}
+  _chanceReduser: 2
+  _splitChance: 100
+  _distanceMultiplier: 2
+  _countCubes: {x: 2, y: 6}
+  _reductionParameter: 0.5
